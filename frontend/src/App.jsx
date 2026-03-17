@@ -30,6 +30,10 @@ function toCsv(rows) {
   return `${header}\n${body}`;
 }
 
+const API_BASE =
+  import.meta.env.VITE_API_BASE?.replace(/\/$/, "") ||
+  "https://mep-lead-engine.onrender.com";
+
 export default function App() {
   const [maxDomains, setMaxDomains] = useState(20);
   const [delaySeconds, setDelaySeconds] = useState(1);
@@ -45,7 +49,7 @@ export default function App() {
     setError("");
 
     try {
-      const response = await fetch("/api/run", {
+      const response = await fetch(`${API_BASE}/api/run`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
